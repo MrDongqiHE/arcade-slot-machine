@@ -29,7 +29,6 @@ const LAYOUT = [
 ];
 const N = 24;
 const CHIPS = [1, 2, 5, 10, 25];
-const MAX_BET = 99;
 
 /* ---------------- 状态 ---------------- */
 const S = {
@@ -143,7 +142,6 @@ function bindBetPress(el, id) {
   const addOne = () => {
     if (S.spinning) return;
     const cur = betOf(id);
-    if (cur + S.chip > MAX_BET) { toast("「" + SYM[id].name + "」已达上限 " + MAX_BET); SFX.deny(); return; }
     if (totalBet() + S.chip > S.credit) { toast("余额不足，先投币或减小押注"); SFX.deny(); return; }
     S.bets[id] = cur + S.chip;
     renderBets(); refreshSpinBtn(); SFX.click();
@@ -364,14 +362,16 @@ function stepsTo(from, to, laps) {
 
 /* ---------------- 送灯数量 ---------------- */
 function rollSentCount() {
+  /* 概率按行业 par-sheet 量级设计（RTP ≈ 84.5%）：
+     大三元 1/150 · 开火车 1/600 · 九莲宝灯 1/8000 · 大满贯 1/50000 */
   const r = Math.random();
-  if (r < 0.450) return 0;                                  // 45.0% 不送灯
-  if (r < 0.750) return 1;                                  // 30.0%
-  if (r < 0.900) return 2;                                  // 15.0%
-  if (r < 0.980) return 3;                                  //  8.0% 大三元
-  if (r < 0.9990) return 4 + Math.floor(Math.random() * 5);//  1.9% 开火车 4-8
-  if (r < 0.99970) return 9;                                //  0.07% 九莲宝灯
-  return 24;                                                //  0.03% 大满贯
+  if (r < 0.2400)  return 0;                                 // 24.00%  不送灯
+  if (r < 0.7915)  return 1;                                 // 55.15%  送 1 盏
+  if (r < 0.9915)  return 2;                                 // 20.00%  送 2 盏
+  if (r < 0.998167) return 3;                                //  0.667% 大三元 1/150
+  if (r < 0.999834) return 4 + Math.floor(Math.random() * 5);//  0.167% 开火车 4-8 (1/600)
+  if (r < 0.999959) return 9;                                //  0.0125% 九莲宝灯 1/8000
+  return 24;                                                 //  0.002% 大满贯 1/50000
 }
 
 /* ---------------- 主流程 ---------------- */
@@ -530,7 +530,7 @@ function allIn() {
   const remain = S.credit - totalBet();
   if (remain < ORDER.length) { toast("余额不足以全押"); SFX.deny(); return; }
   const per = Math.max(1, Math.floor(remain / ORDER.length));
-  ORDER.forEach(id => { S.bets[id] = Math.min(MAX_BET, betOf(id) + per); });
+  ORDER.forEach(id => { S.bets[id] = betOf(id) + per; });
   renderBets(); refreshSpinBtn(); SFX.click();
 }
 function clearBets() {

@@ -187,7 +187,8 @@ function renderBets() {
     d.classList.toggle("has", amt > 0);
   });
   totalBetEl.textContent = totalBet();
-  lamps.forEach(l => l.el.classList.toggle("bet", betOf(l.sym) > 0));
+  // 类名不能叫 "bet"：会命中押注卡片 .bet 的 padding/布局，把灯格撑错位
+  lamps.forEach(l => l.el.classList.toggle("has-bet", betOf(l.sym) > 0));
 }
 
 /* ---------------- 筹码 ---------------- */

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * make_slot_test.js — 水果机单元测试页生成器
  * 用法: node make_slot_test.js
  *         然后: msedge --headless --dump-dom arcade-slot/_smoke_test.html > dom.txt && node read_dom.js

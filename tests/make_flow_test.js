@@ -1,4 +1,4 @@
-/**
+﻿/**
  * make_flow_test.js — 完整旋转流程验证页生成器（跑真实一局，核对账目）
  * 用法: node make_flow_test.js
  *         然后: msedge --headless --virtual-time-budget=40000 --dump-dom arcade-slot/_flow_test.html > dom2.txt

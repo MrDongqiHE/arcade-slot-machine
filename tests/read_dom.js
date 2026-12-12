@@ -1,4 +1,4 @@
-/**
+﻿/**
  * read_dom.js — 从 --dump-dom 结果里提取测试结论
  * 用法: node read_dom.js [dom文件路径，默认 dom.txt]
  */
